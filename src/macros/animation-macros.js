@@ -1,6 +1,18 @@
 import { MODULE_ID, SETTINGS } from "../utils/constants";
 
-export function RunAnimation(itemId, actor, missed = false) {
+export function RunAnimation(item, actor, missed = false) {
+	var itemId = item.system.id;
+	if (item.type !== 'action' && item.type !== 'weapon') {
+		return;
+	}
+	if (item.type === 'action') {
+		if (itemId.includes('strike-')) {
+			itemId = itemId.replace('strike-', '');
+		} else {
+			return;
+		}
+	}
+
 	// make sure we have a target
 	const target = Array.from(game.user.targets)[0];
 	if (!target) {
