@@ -1,6 +1,7 @@
 import { MODULE_ID, SETTINGS } from "../utils/constants";
 
 export function RunAnimation(item, actor, missed = false) {
+	// make sure item type is valid
 	var itemId = item.system.id;
 	if (item.type !== 'action' && item.type !== 'weapon') {
 		return;
