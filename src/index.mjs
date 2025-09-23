@@ -31,6 +31,6 @@ Hooks.once('ready', () => {
 
 Hooks.on('cosmere-rpg.useItem', (item, rollConfig, _options) => {
 	if (item.parent) {
-		cosmereAnimations.utils.runAnimation(item.system.id, item.parent);
+		cosmereAnimations.utils.runAnimation(item, item.parent);
 	}
 });
